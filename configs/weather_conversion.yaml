@@ -1,0 +1,58 @@
+site:
+  latitude: 43.5446
+  longitude: -96.7311
+source_endpoints:
+  nsrdb: https://developer.nlr.gov/api/nsrdb/v2/solar/nsrdb-GOES-conus-v4-0-0-download.csv
+  wtk: https://developer.nlr.gov/api/wind-toolkit/v2/wind/wtk-conus-5min-v1-0-0-download.csv
+  interval_minutes: 15
+  years:
+  - 2018
+  - 2019
+pv_model:
+  classification: DESIGN_FIXED
+  implementation: pvlib PVWatts-compatible component model
+  module_type: standard
+  mount: fixed_open_rack
+  azimuth_degrees: 180.0
+  tilt_degrees: 43.5446
+  ac_rating_mw: 0.273
+  dc_stc_rating_mw: 0.3276
+  dc_ac_ratio: 1.2
+  inverter_efficiency: 0.96
+  system_loss_fraction: 0.14
+  standard_module_gamma_pdc_per_c: -0.0047
+  temperature_model: pvlib SAPM open_rack_glass_polymer
+  irradiance_transposition: pvlib get_total_irradiance isotropic
+wind_model:
+  classification: PREPROCESSING_FIXED
+  hub_height_m: 100
+  nominal_curve: WTK_Validation_IEC-2_normalized
+  nominal_selection_rule: IEC applicability cannot be uniquely established from the
+    retained 100-m speed series alone; use the prompt-specified IEC-2 ambiguity fallback
+  sensitivity_curves:
+  - WTK_Validation_IEC-1_normalized
+  - WTK_Validation_IEC-3_normalized
+  ratings_mw:
+    wt1: 0.156
+    wt2: 0.351
+  curve_repository: https://github.com/NatLabRockies/turbine-models
+  repository_commit: e9e4ccc6a87f50c0c65d236154a2897e752c47c9
+  curves:
+    IEC-1:
+      curve_file: data/original/weather/curves/WTK_Validation_IEC-1_normalized.csv
+      curve_sha256: 1c0557938e668c8db65b0134e2c23407f48e89014ca4554ec5f59f407ba27d4a
+    IEC-2:
+      curve_file: data/original/weather/curves/WTK_Validation_IEC-2_normalized.csv
+      curve_sha256: 8117cf24eaff764986079f6bc193eb4d94f06a96cacde72afb15cecf7e8f8329
+    IEC-3:
+      curve_file: data/original/weather/curves/WTK_Validation_IEC-3_normalized.csv
+      curve_sha256: d6ed7fd8b009410e10f5881cf86c3a5740afaab72f26f068b564e13f0f61daa7
+  selection_audit_non_test_statistics:
+    count: 70080.0
+    mean: 7.980664811643836
+    std: 4.060165315911965
+    min: 0.01
+    5%: 2.04
+    50%: 7.6
+    95%: 14.98
+    max: 27.81

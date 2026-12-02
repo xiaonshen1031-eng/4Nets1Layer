@@ -1,0 +1,22 @@
+{
+  "main_discount_bus": 5,
+  "fixed_headroom_pressure_bus": 20,
+  "charging_prices_usd_per_kwh": [
+    0.36,
+    0.22
+  ],
+  "representative_energy_kwh": 4.310649395998184,
+  "local_personal_value_of_time_usd_per_h": 20.1,
+  "incremental_discount_generalized_minutes": 1.8014654192231219,
+  "eta_law": {
+    "joint_event_values": [
+      12.0,
+      16.0
+    ],
+    "probabilities": [
+      0.5,
+      0.5
+    ],
+    "draw_within_each_event": "one"
+  }
+}
