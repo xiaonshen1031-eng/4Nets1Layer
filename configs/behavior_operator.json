@@ -1,0 +1,31 @@
+{
+  "operator_scope": "STATION_RESPONSE_KERNEL_ON_FROZEN_FEEDFORWARD_PROFILE; NOT full endogenous T24 SUE experiment",
+  "inherited_B": "min_{p>=0,sum p=1} sum_j p_j*g_j/epsilon + sum_j p_j*log(p_j/pi_j); p_j=pi_j*exp(-g_j/epsilon)/Z",
+  "R": "first minimize sum_j g_j*p_j; among exact minimizers minimize KL(p||pi)",
+  "R_closed_form": "A={j:g_j=min_k g_k}; p_j=pi_j/sum_A pi if j in A else 0",
+  "tie_band_minutes": 0.0,
+  "exact_ties_only": true,
+  "positive_prior_domain": "all four frozen station priors strictly positive",
+  "prior_source": "data/processed/traffic/ev_uncontrolled_calibration_profile.csv",
+  "nominal": {
+    "costs_minutes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "epsilon_ref_minutes": 14,
+    "epsilon_frozen_range_minutes": [
+      12,
+      16
+    ],
+    "heterogeneous_epsilon_draws_in_Batch1": 0,
+    "response": "exact saved EventInputs.behavior_station_probabilities for both R and B after original prior-domain check",
+    "response_is_not_newly_injected_into_saved_demands": true
+  },
+  "counterfactual_rule": "same saved external demand, energy, cohorts, road source and costs; only prescribed operator differs; at frozen zero costs its response is mathematically equal",
+  "equation_19_boundary": "Do not call this a solved nonlinear endogenous network equilibrium; the current model has no route/station choice controls or nonzero policy-generated generalized costs",
+  "engineering_fixtures_are_not_scientific_events": true,
+  "new_parameters": [],
+  "implementation": "src/four_nets_one_layer/behavior_operators.py"
+}

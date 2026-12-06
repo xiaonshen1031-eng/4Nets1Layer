@@ -1,0 +1,34 @@
+{
+  "population": "CF_P0R2 exact task population; TRAIN rows only for C_i",
+  "split_used": "TRAIN",
+  "slot_minutes": 15,
+  "dc_normalization": [
+    {
+      "dc": 1,
+      "valid_train_gpu_task_count": 146017,
+      "C_i_gpu_equivalent_units": 1052.770999999995,
+      "B_scale_i_gpu_equivalent_hours": 263.19274999999874,
+      "peak_slot_start_trace_s": 5299200,
+      "total_work_gpu_equivalent_hours": 845942.7679166666
+    },
+    {
+      "dc": 2,
+      "valid_train_gpu_task_count": 146358,
+      "C_i_gpu_equivalent_units": 1232.2824999999957,
+      "B_scale_i_gpu_equivalent_hours": 308.0706249999989,
+      "peak_slot_start_trace_s": 5625000,
+      "total_work_gpu_equivalent_hours": 857699.7031777777
+    },
+    {
+      "dc": 3,
+      "valid_train_gpu_task_count": 146124,
+      "C_i_gpu_equivalent_units": 1094.6311111111058,
+      "B_scale_i_gpu_equivalent_hours": 273.65777777777646,
+      "peak_slot_start_trace_s": 5913000,
+      "total_work_gpu_equivalent_hours": 854549.2515055556
+    }
+  ],
+  "exact_overlap_rule": "sum gpu_equivalent_request * overlap_seconds/900 in each trace-aligned 15-min slot",
+  "gpu_equivalent_request_formula": "inst_num * plan_gpu / 100",
+  "work_formula": "gpu_equivalent_request * (last_instance_end_s-first_instance_start_s)/3600"
+}

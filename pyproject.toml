@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "four-nets-one-layer"
+version = "0.1.0"
+description = "Causal dispatch across coupled computing, road, power, and heat networks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy==2.2.6",
+  "pandas==2.2.3",
+  "scipy==1.16.0",
+  "PyYAML==6.0.2",
+  "pyarrow==23.0.0",
+  "PYPOWER==5.1.19",
+  "PySCIPOpt==6.2.1",
+  "OpenDSSDirect.py==0.9.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.1"]
+
+[project.scripts]
+fournets-check = "four_nets_one_layer.verify:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

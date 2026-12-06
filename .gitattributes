@@ -1,0 +1,4 @@
+# Preserve source and input bytes on checkout.
+* -text
+*.npz binary
+*.parquet binary

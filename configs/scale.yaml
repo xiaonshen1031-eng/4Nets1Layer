@@ -1,0 +1,288 @@
+contract:
+  name: JournalA_Scale_Contract_v1
+  status: PREFLIGHT_COMPLETE_PASS
+  main_benchmark: P33-H23-C3-T24-B
+  external_validation: P123-H23-C3-T24-B
+  resolution_minutes: 15
+  provenance: DESIGN_FIXED_CANDIDATE architecture frozen before experiments
+  closeout_version: '1.1'
+power_p33:
+  source_case: case33bw
+  base_mva: 10.0
+  base_kv: 12.66
+  parsed_base_p_mw: 3.7150000000000003
+  parsed_base_q_mvar: 2.3
+  source_values_status: SOURCE_FIXED_VERIFIED
+  source_provenance: MATPOWER case33bw parsed from raw file
+  background_load_multiplier: 0.6
+  background_load_multiplier_status: DESIGN_FIXED_CANDIDATE_PREFLIGHT_PASS
+  background_load_multiplier_provenance: preregistered study design; PF33-2 Vmin passes;
+    sweep first violation at 0.620
+  slack_voltage_pu: 1.02
+  slack_voltage_status: DESIGN_FIXED_CANDIDATE
+  voltage_min_pu: 0.95
+  voltage_max_pu: 1.05
+  voltage_limits_status: DESIGN_FIXED_CANDIDATE
+  preflight_pf_assumptions:
+    hp_pf_preflight: 0.98
+    fcs_pf_preflight: 0.99
+    status: DESIGN_ASSUMPTION_FOR_PREFLIGHT_ONLY
+    provenance: prompt-recommended assumptions; not source-observed
+  branch_limits:
+    uniform_current_limit_a: 300.0
+    approx_mva_at_12_66kv: 6.5783289671465965
+    status: LITERATURE_ADAPTED_PREFLIGHT_PASS
+    classification: LITERATURE_ADAPTED
+    source: Energies 2021, 14, 1084; DOI 10.3390/en14041084
+    original_case33_rateA: all zero; no original physical rating claimed
+    required_cases_pass: true
+    overall_max_current_a: 210.36435208970795
+    overall_limiting_branch: 1-2
+computing_c3:
+  dc_count: 3
+  p33_electric_buses:
+  - 6
+  - 24
+  - 30
+  bus_status: DESIGN_FIXED_CANDIDATE_PREFLIGHT_PASS
+  bus_provenance: study design; verified by PF33 cases
+  it_rated_mw_per_dc: 0.2
+  design_pue: 1.3
+  facility_rated_mw_per_dc: 0.26
+  nominal_facility_pf: 0.98
+  rating_status: DESIGN_FIXED_CANDIDATE
+  rating_provenance: scale contract candidate, not Alibaba
+  idle_power_ratio:
+    nominal: 0.2
+    sensitivity:
+    - 0.3
+    status: DESIGN_FIXED_NONBLOCKING
+    provenance: preserved preregistered study-design nominal/sensitivity; not inferred
+      from Alibaba
+    classification: DESIGN_FIXED
+  workload_source: Alibaba_GPU_v2020_job_task
+  spatial_assignment: deterministic_hash_then_resource_balance
+  spatial_assignment_status: PREPROCESSING_FIXED_FROZEN
+  spatial_assignment_provenance: SHA-256 preliminary group then deterministic LPT;
+    balance verified <=5%
+  service_deadline:
+    label: CONSTRUCTED_SERVICE_DEADLINE
+    expression: d_j = r_j + gamma_class * S_j
+    active_span: S_j = max(task.end_time) - min(task.start_time)
+    gamma_class_q90_nominal:
+      short: 1.0
+      medium: 1.0
+      long: 1.0
+    future_sensitivity: TRAIN class-conditional q75 and q95
+    status: DATA_DERIVED_TRAIN_ONLY_PASS
+    provenance: Alibaba completion time is not treated as an observed SLA deadline
+renewables_p33:
+  dc1:
+    technology: wind
+    rated_mw: 0.156
+  dc2:
+    technology: wind
+    rated_mw: 0.351
+  dc3:
+    technology: pv
+    rated_mw: 0.273
+  total_rated_mw: 0.78
+  status: DESIGN_FIXED_CANDIDATE
+  provenance_note: preserves 0.4:0.9:0.7 relative structure while rescaling to aggregate
+    DC facility rating
+  pv_conversion:
+    status: PASS
+    classification: DESIGN_FIXED
+    model: pvlib PVWatts-compatible standard-module fixed-open-rack
+    ac_rating_mw: 0.273
+    dc_rating_mw: 0.3276
+    dc_ac_ratio: 1.2
+    inverter_efficiency: 0.96
+    system_losses: 0.14
+    tilt_degrees: 43.5446
+    azimuth_degrees: 180.0
+  wind_conversion:
+    status: PASS
+    classification: PREPROCESSING_FIXED
+    nominal_curve: WTK_Validation_IEC-2_normalized
+    selection: prompt-specified nominal fallback because IEC applicability is ambiguous
+    sensitivity_curves:
+    - WTK_Validation_IEC-1_normalized
+    - WTK_Validation_IEC-3_normalized
+ups:
+  power_mw_per_dc: 0.2
+  usable_energy_mwh_per_dc: 0.05
+  nameplate_energy_mwh_per_dc: 0.0625
+  event_flex_energy_cap_mwh_per_dc: 0.02
+  status: DESIGN_FIXED_CANDIDATE
+  provenance: scale contract study design
+heat_h23:
+  topology_source: Energies_2019_12_1215_Appendix_D
+  topology_status: SOURCE_FIXED_VERIFIED
+  topology_provenance: downloaded article Appendix D Table A1
+  supply_temperature_c: 80.0
+  return_temperature_c: 45.0
+  temperatures_status: SOURCE_FIXED_VERIFIED
+  preflight_ambient_c: 10.0
+  ambient_status: SOURCE_FIXED_TEST_CONDITION
+  preflight_uniform_pipe_length_m: 300.0
+  pipe_length_status: DESIGN_FIXED_PREFLIGHT_CONDITION_NOT_TOPOLOGY_SOURCE
+  pipe_length_provenance: paper Test 1 explicitly includes L=300 m; length is not
+    topology intrinsic
+  load_nodes:
+  - 7
+  - 8
+  - 10
+  - 11
+  - 12
+  - 14
+  - 15
+  - 16
+  - 19
+  - 20
+  - 21
+  - 22
+  load_nodes_status: SOURCE_FIXED_VERIFIED
+  peak_load_mwth_per_load_node: 0.25
+  peak_total_mwth: 3.0
+  peak_load_status: DESIGN_FIXED_CANDIDATE_PREFLIGHT_PASS
+  dc_heat_injection_nodes:
+  - 3
+  - 9
+  - 17
+  dc_heat_node_status: DESIGN_FIXED_CANDIDATE_PREFLIGHT_PASS
+  design_provenance: study design; downstream absorption checked without moving nodes
+heat_recovery:
+  low_grade_heat_capture_fraction: 0.8
+  heat_pump_cop: 4.0
+  source_heat_mwth_per_dc: 0.16
+  hp_electric_mw_per_dc: 0.0533333333
+  dh_heat_mwth_per_dc: 0.2133333333
+  total_dh_heat_mwth: 0.64
+  status: DESIGN_FIXED_CANDIDATE_ENERGY_CHECK_PASS
+  provenance: scale contract algebra verified to 1e-6 MW
+traffic_t24:
+  source: SiouxFalls_TNTP
+  source_status: SOURCE_FIXED_VERIFIED
+  source_provenance: TransportationNetworks commit
+  nodes_expected: 24
+  links_expected: 76
+  bev_share_nominal: 0.2
+  bev_share_sensitivity:
+  - 0.1
+  - 0.3
+  bev_share_status: DESIGN_FIXED_CANDIDATE
+  mobility_timing_source: NHTS_2022
+  od_scaling:
+    target_uncontrolled_p95_fraction_of_total_fcs_capacity: 0.7
+    target_uncontrolled_p95_mw: 0.24639999999999998
+    achieved_uncontrolled_p95_mw: 0.24640000000000023
+    lambda_t: 0.00922212067400733
+    status: DATA_DERIVED_CALIBRATION_ONLY_PASS
+    provenance: deterministic root finding on calibration split; TEST excluded
+  ev_energy_model:
+    grid_side_kwh_per_mile: 0.39
+    equation: E_grid_trip_kWh = trip_distance_miles * 0.39
+    source: US EPA MY2025 typical-EV median 39 kWh/100 miles
+    classification: LITERATURE_ADAPTED
+    battery_soc_model: NOT_USED
+    charging_efficiency_applied: false
+    status: PASS
+charging:
+  preferred_literature_candidate_pairs:
+  - traffic_node: 12
+    power_bus: 5
+  - traffic_node: 3
+    power_bus: 10
+  - traffic_node: 10
+    power_bus: 20
+  - traffic_node: 15
+    power_bus: 25
+  - traffic_node: 18
+    power_bus: 32
+  candidate_pair_source_status: LITERATURE_ADAPTED_VERIFIED_PASS
+  candidate_pair_provenance: PSCC 2020 Table I; five candidates and 44 kW unit power
+  selected_p33_pairs_candidate:
+  - traffic_node: 12
+    power_bus: 5
+  - traffic_node: 3
+    power_bus: 10
+  - traffic_node: 10
+    power_bus: 20
+  - traffic_node: 15
+    power_bus: 25
+  station_count: 4
+  chargers_per_station: 2
+  charger_kw_each: 44
+  station_capacity_mw: 0.088
+  total_fcs_capacity_mw: 0.352
+  selected_pair_status: PREPROCESSING_FIXED_AFTER_PRE_RESULTS_VOLTAGE_SCREEN
+  rating_provenance: study design; one 88 kW station at a time and combined set verified
+  published_candidate_pairs:
+  - traffic_node: 3
+    power_bus: 10
+  - traffic_node: 10
+    power_bus: 20
+  - traffic_node: 12
+    power_bus: 5
+  - traffic_node: 15
+    power_bus: 25
+  - traffic_node: 18
+    power_bus: 32
+  excluded_pair:
+    traffic_node: 18
+    power_bus: 32
+risk_blocks:
+  meteorology:
+  - pv_or_irradiance
+  - wind
+  - ambient_temperature
+  computing:
+  - arrival
+  - resource_demand
+  - processing_duration
+  behavior:
+  - mobility_demand
+  - station_choice
+  - participation
+  prohibit_fake_cross_source_covariance: true
+  status: DESIGN_FIXED
+  provenance: risk block contract
+power_p123:
+  source: IEEE123_OpenDSS
+  source_status: SOURCE_FIXED_VERIFIED
+  source_provenance: tshort/OpenDSS commit 5005c668a72d20775f4c2d060feebb2866ba1d38
+  parsed_base_p_mw: 3.49
+  parsed_base_q_mvar: 1.92
+  scale_factor_vs_p33: 0.939434724091521
+  scale_factor_status: PREPROCESSING_FIXED_FROZEN
+  dc_bus_selection: PREPROCESSING_FIXED_HOSTING_SCAN
+  cs_bus_selection: PREPROCESSING_FIXED_HOSTING_SCAN
+  selected_dc_buses:
+  - '60'
+  - '76'
+  - '83'
+  selected_cs_buses:
+  - '82'
+  - '95'
+  - '151'
+  - '450'
+  selection_status: PREPROCESSING_FIXED_FROZEN
+  keep_physical_charger_kw: 44
+  three_phase_expost_validation_required: true
+weather:
+  point:
+    latitude: 43.5446
+    longitude: -96.7311
+  years:
+  - 2018
+  - 2019
+  - 2020
+  interval_minutes: 15
+  status: PASS
+  chronology:
+    TRAIN: 2018 Jan-Sep
+    TUNE: 2018 Oct-Dec
+    CALIBRATION: '2019'
+    TEST: '2020'
+  test_influences_selection: false

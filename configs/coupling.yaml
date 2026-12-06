@@ -1,0 +1,147 @@
+map:
+  name: JournalA_Coupling_Map_v1
+  status: FROZEN_CLOSEOUT_NONWEATHER
+p33:
+  dc_buses:
+  - 6
+  - 24
+  - 30
+  dc_status: DESIGN_FIXED_FROZEN_AFTER_PREFLIGHT_PASS
+  charging_pairs:
+  - traffic_node: 12
+    power_bus: 5
+  - traffic_node: 3
+    power_bus: 10
+  - traffic_node: 10
+    power_bus: 20
+  - traffic_node: 15
+    power_bus: 25
+  charging_status: PREPROCESSING_FIXED_AFTER_PRE_RESULTS_VOLTAGE_SCREEN
+  candidate_source_alignment: PASS_LITERATURE_ADAPTED
+  published_charging_candidates:
+  - traffic_node: 3
+    power_bus: 10
+  - traffic_node: 10
+    power_bus: 20
+  - traffic_node: 12
+    power_bus: 5
+  - traffic_node: 15
+    power_bus: 25
+  - traffic_node: 18
+    power_bus: 32
+  candidate_source: PSCC 2020 https://pscc-central.epfl.ch/repo/papers/2020/1032.pdf
+  published_charging_unit_kw: 44.0
+  excluded_pair:
+    traffic_node: 18
+    power_bus: 32
+h23:
+  dc_heat_injection_nodes:
+  - 3
+  - 9
+  - 17
+  status: DESIGN_FIXED_FROZEN_AFTER_PREFLIGHT_PASS
+p123:
+  algorithm_version: p123-hosting-v1
+  source_commit: 5005c668a72d20775f4c2d060feebb2866ba1d38
+  candidate_set:
+  - '1'
+  - '7'
+  - '8'
+  - '13'
+  - '18'
+  - '21'
+  - '23'
+  - '25'
+  - '28'
+  - '29'
+  - '30'
+  - '35'
+  - '40'
+  - '42'
+  - '44'
+  - '47'
+  - '48'
+  - '49'
+  - '50'
+  - '51'
+  - '52'
+  - '53'
+  - '54'
+  - '55'
+  - '56'
+  - '57'
+  - '60'
+  - '61'
+  - 61s
+  - '62'
+  - '63'
+  - '64'
+  - '65'
+  - '66'
+  - '67'
+  - '72'
+  - '76'
+  - '77'
+  - '78'
+  - '79'
+  - '80'
+  - '81'
+  - '82'
+  - '83'
+  - '86'
+  - '87'
+  - '89'
+  - '91'
+  - '93'
+  - '95'
+  - '97'
+  - '98'
+  - '99'
+  - '100'
+  - '101'
+  - '105'
+  - '108'
+  - '135'
+  - '149'
+  - '150'
+  - 150r
+  - '151'
+  - '152'
+  - '160'
+  - 160r
+  - '197'
+  - '250'
+  - '300'
+  - '450'
+  - '610'
+  dc_selection_rule: feasible full-three-phase buses; electrical-distance near/middle/far thirds; maximum voltage margin;
+    lexical tie-break
+  cs_selection_rule: exclude DC buses; greedy 0.5 normalized voltage margin + 0.5 normalized minimum electrical distance;
+    lexical tie-break
+  selected_dc_buses:
+  - '60'
+  - '76'
+  - '83'
+  selected_cs_buses:
+  - '82'
+  - '95'
+  - '151'
+  - '450'
+  full_boundary:
+    vmin_pu: 0.9628851149211484
+    vmax_pu: 1.0476919380360012
+    converged: true
+    control_iterations: 3
+    regulator_taps:
+      creg1a: 7
+      creg2a: 0
+      creg3a: 3
+      creg3c: 0
+      creg4a: 12
+      creg4b: 6
+      creg4c: 8
+    source_power_kw_kvar:
+    - -4930.073700402202
+    - -1730.294765867212
+    pass: true
+  status: PREPROCESSING_FIXED_FROZEN

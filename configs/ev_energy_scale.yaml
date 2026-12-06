@@ -1,0 +1,38 @@
+ev_energy_model:
+  source: U.S. EPA MY2025 typical-EV median energy consumption
+  source_url: https://www.epa.gov/greenvehicles/comparison-your-car-vs-electric-vehicle
+  classification: SOURCE_FIXED
+  grid_energy_kwh_per_mile: 0.39
+  equation: E_grid_trip_kWh = trip_distance_miles * 0.39
+  charger_efficiency_applied_to_grid_energy: false
+  battery_soc_model: NOT_REQUIRED_FOR_GRID_SIDE_PREPROCESSING
+  battery_capacity_statistics: null
+nhts_calibration_statistics:
+  calibration_weekday_eligible_rows: 4072
+  weighted_mean_distance_miles: 11.052947169226114
+  weighted_distance_q25_miles: 2.1186642271474208
+  weighted_distance_median_miles: 5.242549276212751
+  weighted_distance_q75_miles: 11.313549288689329
+  profile_sum: 1.0
+traffic_scaling:
+  equation: q_EV_od,t = lambda_T * rho_BEV * q_SF_od * phi_NHTS,t
+  bev_share_nominal: 0.2
+  bev_share_sensitivity:
+  - 0.1
+  - 0.3
+  station_assignment_rule: destination to nearest frozen traffic-node station by free-flow
+    network length; station-id tie break
+  uncontrolled_rule: immediate grid-side replenishment in the NHTS departure bin;
+    per-station clipping at 0.088 MW
+  station_demand_raw:
+    3: 41000.0
+    10: 143400.0
+    12: 36300.0
+    15: 139900.0
+  lambda_t: 0.00922212067400733
+  lambda_status: PREPROCESSING_FIXED_FROZEN
+  target_p95_mw: 0.24639999999999998
+  achieved_p95_mw: 0.24640000000000023
+  absolute_error_mw: 2.498001805406602e-16
+  tolerance_mw: 0.005
+  status: PASS

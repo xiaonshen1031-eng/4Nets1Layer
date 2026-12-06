@@ -1,0 +1,21 @@
+source,upstream,version,source_filename,study_use
+IEEE33,https://github.com/MATPOWER/matpower,2e0ef79a6c4526858ee923491d92781ad4507fb7,case33bw.m,topology / absolute physical scale
+IEEE123,https://github.com/tshort/OpenDSS,5005c668a72d20775f4c2d060feebb2866ba1d38,IEEE123Master.dss,native three-phase topology / absolute physical scale
+H23,https://doi.org/10.3390/en12071215,Energies 2019 12 1215,energies-12-01215-v2.pdf,topology / pipe properties / source temperatures
+SiouxFalls,https://github.com/bstabler/TransportationNetworks,d1639b4ef218c17928ba573e806ddf8ba5e7ae6d,SiouxFalls_net.tntp,traffic topology / base OD structure
+SiouxFalls,https://github.com/bstabler/TransportationNetworks,d1639b4ef218c17928ba573e806ddf8ba5e7ae6d,SiouxFalls_trips.tntp,traffic topology / base OD structure
+NHTS_2022,https://nhts.ornl.gov/,CSV V2.1,2022-NHTS-CSV-v2.1.zip,mobility timing / trip distance / trip purpose
+Alibaba_GPU_v2020,https://github.com/alibaba/clusterdata/tree/master/cluster-trace-gpu-v2020,0d0f3f1efdbf1add6a7bcc63676eafbd1eb11f71,pai_job_table.tar.gz,release chronology / resource demand / active execution span
+Alibaba_GPU_v2020,https://github.com/alibaba/clusterdata/tree/master/cluster-trace-gpu-v2020,0d0f3f1efdbf1add6a7bcc63676eafbd1eb11f71,pai_task_table.tar.gz,release chronology / resource demand / active execution span
+IEEE33_branch_limit,https://doi.org/10.3390/en14041084,Energies 2021 14 1084,energies-14-01084.pdf,modified IEEE33 300-A uniform current limit
+CS_candidate_mapping,https://pscc-central.epfl.ch/repo/papers/2020/1032.pdf,PSCC 2020 paper 1032,PSCC2020_1032.pdf,five traffic-power candidate pairs / 44-kW unit power
+CS_candidate_mapping,https://pscc-central.epfl.ch/repo/papers/2020/1032.pdf,PSCC 2020 paper 1032,crossref_10.1016_j.est.2018.12.009.json,five traffic-power candidate pairs / 44-kW unit power
+EPA_MY2025_EV,https://www.epa.gov/greenvehicles/comparison-your-car-vs-electric-vehicle,MY2025 webpage snapshot,epa_my2025_ev_comparison.html,grid-side typical-EV median 39 kWh/100 miles
+Bounded_rational_behavior,https://doi.org/10.1016/j.apenergy.2025.125606,Applied Energy 2025 125606,crossref_10.1016_j.apenergy.2025.125606.json,12- and 16-minute indifference examples
+NLR_turbine_models,https://github.com/NatLabRockies/turbine-models,e9e4ccc6a87f50c0c65d236154a2897e752c47c9,WTK_Validation_IEC-1_normalized.csv,normalized onshore IEC power curves
+NLR_turbine_models,https://github.com/NatLabRockies/turbine-models,e9e4ccc6a87f50c0c65d236154a2897e752c47c9,WTK_Validation_IEC-2_normalized.csv,normalized onshore IEC power curves
+NLR_turbine_models,https://github.com/NatLabRockies/turbine-models,e9e4ccc6a87f50c0c65d236154a2897e752c47c9,WTK_Validation_IEC-3_normalized.csv,normalized onshore IEC power curves
+NSRDB,https://developer.nlr.gov/docs/solar/nsrdb/nsrdb-GOES-conus-v4-0-0-download/,GOES CONUS PSM v4.0.0,nsrdb_2018_15min.csv,irradiance / ambient meteorology
+NSRDB,https://developer.nlr.gov/docs/solar/nsrdb/nsrdb-GOES-conus-v4-0-0-download/,GOES CONUS PSM v4.0.0,nsrdb_2019_15min.csv,irradiance / ambient meteorology
+WTK_LED,https://developer.nlr.gov/docs/wind/wind-toolkit/wtk-conus-5min-v2-0-0-download/,WTK-LED CONUS 5-minute API aggregated to requested 15 minutes,wtk_2018_15min.csv,100-m wind speed and direction
+WTK_LED,https://developer.nlr.gov/docs/wind/wind-toolkit/wtk-conus-5min-v2-0-0-download/,WTK-LED CONUS 5-minute API aggregated to requested 15 minutes,wtk_2019_15min.csv,100-m wind speed and direction
